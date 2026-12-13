@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { BrowserRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router-dom';
 
 import App from './app';
 
@@ -13,22 +13,20 @@ function renderApp() {
 
   return render(
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
+      <MemoryRouter initialEntries={['/classes']}>
         <App />
-      </BrowserRouter>
+      </MemoryRouter>
     </QueryClientProvider>,
   );
 }
 
 describe('App', () => {
   it('should render successfully', () => {
-    window.history.pushState({}, '', '/classes');
     const { baseElement } = renderApp();
     expect(baseElement).toBeTruthy();
   });
 
   it('should render the header', () => {
-    window.history.pushState({}, '', '/classes');
 
     renderApp();
 
