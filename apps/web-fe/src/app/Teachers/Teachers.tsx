@@ -19,7 +19,20 @@ const Teachers = (): ReactNode => {
   if (addTeacher)
     return <AddTeacherForm onCancel={() => setAddTeacher(false)} />;
 
-  if (isLoading) return <CircularProgress aria-label="Loading…" />;
+  if (isLoading) {
+    return (
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          minHeight: 'calc(100vh - 140px)',
+        }}
+      >
+        <CircularProgress aria-label="Loading…" />
+      </Box>
+    );
+  }
 
   if (error) {
     return (
