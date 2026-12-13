@@ -1,26 +1,39 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter } from 'react-router-dom';
 
 import App from './app';
 
-describe('App', () => {
-  it('should render successfully', () => {
-    const { baseElement } = render(
+function renderApp() {
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: { retry: false },
+    },
+  });
+
+  return render(
+    <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <App />
-      </BrowserRouter>,
-    );
+      </BrowserRouter>
+    </QueryClientProvider>,
+  );
+}
+
+describe('App', () => {
+  it('should render successfully', () => {
+    window.history.pushState({}, '', '/classes');
+    const { baseElement } = renderApp();
     expect(baseElement).toBeTruthy();
   });
 
-  it('should have a greeting as the title', () => {
-    const { getAllByText } = render(
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>,
-    );
-    expect(
-      getAllByText(new RegExp('Welcome @org/web-fe', 'gi')).length > 0,
-    ).toBeTruthy();
+  it('should render the header', () => {
+    window.history.pushState({}, '', '/classes');
+
+    renderApp();
+
+    expect(screen.getByText('School Portal')).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Classes' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Teachers' })).toBeTruthy();
   });
 });
