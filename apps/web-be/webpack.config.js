@@ -1,6 +1,5 @@
 
 const { NxAppWebpackPlugin } = require('@nx/webpack/app-plugin');
-const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin');
 const { join } = require('path');
 
 module.exports = {
@@ -11,18 +10,38 @@ module.exports = {
       devtoolModuleFilenameTemplate: '[absolute-resource-path]',
     }),
   },
-  externals: {
-    '@org/api-database': 'commonjs @org/api-database',
-    '@org/api-database/prisma-module': 'commonjs @org/api-database/prisma-module',
-    '@org/api-database/prisma-service': 'commonjs @org/api-database/prisma-service',
-  },
-  resolve: {
-    plugins: [
-      new TsconfigPathsPlugin({
-        configFile: join(__dirname, '../../tsconfig.base.json'),
-      }),
-    ],
-  },
+  externals: [
+    ({ request }, callback) => {
+      if (!request) return callback();
+
+      if (request === '@org/api-database/prisma-module' ||
+          request.includes('/libs/api/database/dist/lib/prisma.module.') ||
+          request.includes('/libs/api/database/src/lib/prisma.module.')) {
+        return callback(null, 'commonjs @org/api-database/prisma-module');
+      }
+
+      if (request === '@org/api-database/prisma-service' ||
+          request.includes('/libs/api/database/dist/lib/prisma.service.') ||
+          request.includes('/libs/api/database/src/lib/prisma.service.')) {
+        return callback(null, 'commonjs @org/api-database/prisma-service');
+      }
+
+      if (request.includes('/libs/api/database/dist/generated/prisma/') ||
+          request.includes('/libs/api/database/src/generated/prisma/')) {
+        const relativePath = request
+          .replace(/.*\/generated\/prisma\//, '')
+          .replace(/\.ts$/, '.js');
+        const externalPath = join(
+          __dirname,
+          '../../libs/api/database/dist/generated/prisma',
+          relativePath,
+        );
+        return callback(null, `commonjs ${externalPath}`);
+      }
+
+      callback();
+    },
+  ],
   plugins: [
     new NxAppWebpackPlugin({
       target: 'node',
@@ -34,6 +53,8 @@ module.exports = {
       outputHashing: 'none',
       generatePackageJson: false,
       sourceMap: true,
+      externalDependencies: 'all',
+      mergeExternals: true,
     }),
   ],
 };

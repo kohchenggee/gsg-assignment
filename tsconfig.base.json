@@ -17,11 +17,6 @@
     "strict": true,
     "target": "es2022",
     "noUncheckedSideEffectImports": false,
-    "types": ["*"],
-    "paths": {
-      "@org/api-database": ["./libs/api/database/src/index.ts"],
-      "@org/api-database/prisma-module": ["./libs/api/database/src/lib/prisma.module.ts"],
-      "@org/api-database/prisma-service": ["./libs/api/database/src/lib/prisma.service.ts"]
-    }
+    "types": ["*"]
   }
 }
