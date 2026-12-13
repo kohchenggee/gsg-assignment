@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/web-fe"
+    },
+    {
+      "path": "./apps/web-be-e2e"
+    },
+    {
+      "path": "./apps/web-be"
+    },
+    {
+      "path": "./libs/api/database"
+    }
+  ],
+  "compilerOptions": {}
+}

@@ -1,0 +1,14 @@
+packages:
+  - "apps/*"
+  - "libs/*"
+  - "packages/*"
+  - "libs/api/*"
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": true
+  nx: true
+  unrs-resolver: false
+  "@nestjs/core": false
+  "@prisma/engines": true
+  prisma: true
+  "@scarf/scarf": true

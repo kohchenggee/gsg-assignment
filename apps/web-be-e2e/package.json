@@ -1,0 +1,25 @@
+{
+  "name": "@org/web-be-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@org/web-be"
+    ],
+    "targets": {
+      "e2e": {
+        "command": "jest --passWithNoTests",
+        "outputs": [
+          "{projectRoot}/test-output/jest/coverage"
+        ],
+        "dependsOn": [
+          "@org/web-be:build",
+          "@org/web-be:serve"
+        ],
+        "options": {
+          "cwd": "apps/web-be-e2e"
+        }
+      }
+    }
+  }
+}
