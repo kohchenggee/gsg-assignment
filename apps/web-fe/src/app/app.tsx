@@ -1,4 +1,4 @@
-import { Route, Routes, useNavigate } from 'react-router-dom';
+import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import { Container} from '@mui/material';
 import { RouterNavTabs } from './RouterNavBar';
 import Teachers from './Teachers/Teachers';
@@ -16,6 +16,7 @@ export function App() {
       <RouterNavTabs />
       <Container sx={{ px: 6, py: 5 }}>
         <Routes>
+          <Route path="/" element={<Navigate to="/classes" replace />} />
           <Route
             path="/classes"
             element={
