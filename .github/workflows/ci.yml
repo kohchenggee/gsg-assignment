@@ -13,6 +13,24 @@ permissions:
 jobs:
   main:
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://postgres:password123@localhost:5432/gsg_assignment
+      HOST: 127.0.0.1
+      PORT: 3000
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password123
+          POSTGRES_DB: gsg_assignment
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d gsg_assignment"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v5
         with:
@@ -38,8 +56,9 @@ jobs:
 
       - name: Generate Prisma client
         run: pnpm prisma generate
-        env:
-          DATABASE_URL: postgresql://user:password@localhost:5432/gsg_assignment
+
+      - name: Deploy Prisma migrations
+        run: pnpm prisma migrate deploy
 
       # Prepend any command with "nx record --" to record its logs to Nx Cloud
       - run: pnpm nx record -- pnpm nx format:check --base="remotes/origin/main"
