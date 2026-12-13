@@ -11,6 +11,9 @@ module.exports = {
       devtoolModuleFilenameTemplate: '[absolute-resource-path]',
     }),
   },
+  externals: {
+    '@org/api-database': 'commonjs @org/api-database',
+  },
   resolve: {
     plugins: [
       new TsconfigPathsPlugin({
