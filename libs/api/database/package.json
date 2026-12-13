@@ -13,6 +13,18 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
+    },
+    "./prisma-module": {
+      "@org/source": "./src/lib/prisma.module.ts",
+      "types": "./dist/lib/prisma.module.d.ts",
+      "import": "./dist/lib/prisma.module.js",
+      "default": "./dist/lib/prisma.module.js"
+    },
+    "./prisma-service": {
+      "@org/source": "./src/lib/prisma.service.ts",
+      "types": "./dist/lib/prisma.service.d.ts",
+      "import": "./dist/lib/prisma.service.js",
+      "default": "./dist/lib/prisma.service.js"
     }
   },
   "dependencies": {

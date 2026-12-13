@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { PrismaModule } from '@org/api-database';
+import { PrismaModule } from '@org/api-database/prisma-module';
 import { ClassesController } from './classes.controller';
 import { ClassesService } from './classes.service';
 

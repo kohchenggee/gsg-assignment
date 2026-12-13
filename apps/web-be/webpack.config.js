@@ -13,6 +13,8 @@ module.exports = {
   },
   externals: {
     '@org/api-database': 'commonjs @org/api-database',
+    '@org/api-database/prisma-module': 'commonjs @org/api-database/prisma-module',
+    '@org/api-database/prisma-service': 'commonjs @org/api-database/prisma-service',
   },
   resolve: {
     plugins: [
