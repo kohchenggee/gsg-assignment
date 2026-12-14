@@ -84,11 +84,11 @@ export function AddTeacherForm({ onCancel }: AddTeacherProps) {
             <FormField
               label="Work Contact Number"
               type="tel"
-              value={values.number}
+              value={values.contactNumber}
               placeholder="e.g. 91234567"
-              error={errors.number}
+              error={errors.contactNumber}
               helperText="Work contact number"
-              onChange={(value) => setField('number', value)}
+              onChange={(value) => setField('contactNumber', value)}
             />
 
             {createTeacher.isError && (

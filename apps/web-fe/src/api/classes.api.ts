@@ -1,4 +1,4 @@
-import { Class, CreateClassInput } from "../app/types/class";
+import { Class, CreateClassInput } from '../app/types/class';
 import { API_BASE_URL } from "./config";
 
 export async function getClasses(): Promise<Class[]> {
@@ -9,7 +9,8 @@ export async function getClasses(): Promise<Class[]> {
     throw new Error(error?.message || 'Failed to fetch classes');
   }
 
-  return response.json();
+  const result = await response.json();
+  return result.data;
 }
 
 export async function createClass(
@@ -33,4 +34,20 @@ export async function createClass(
   }
 
   return response.json();
+}
+
+export async function deleteClass(name: string): Promise<void> {
+  const response = await fetch(
+    `${API_BASE_URL}/classes/${encodeURIComponent(name)}`,
+    { method: 'DELETE' },
+  );
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+    throw new Error(
+      Array.isArray(error?.message)
+        ? error.message.join(', ')
+        : error?.message || 'Failed to delete class',
+    );
+  }
 }

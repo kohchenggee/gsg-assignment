@@ -6,6 +6,7 @@ import {
 
 import {
   createTeacher,
+  deleteTeacher,
   getTeachers,
   type CreateTeacherInput,
 } from '../../api/teachers.api';
@@ -18,6 +19,17 @@ export function useTeachers() {
   return useQuery({
     queryKey: teacherKeys.all,
     queryFn: getTeachers,
+  });
+}
+
+export function useDeleteTeacher() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (email: string) => deleteTeacher(email),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: teacherKeys.all });
+    },
   });
 }
 

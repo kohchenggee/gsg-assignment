@@ -35,7 +35,7 @@ const TeacherTable = () => {
             </TableRow>
           ) : (
             teachers.map((teacher, index) => (
-              <TableRow key={teacher.id} hover>
+              <TableRow key={`${teacher.email}-${index}`} hover>
                 <TableCell>{index + 1}</TableCell>
                 <TableCell>{teacher.name}</TableCell>
                 <TableCell>
@@ -43,7 +43,7 @@ const TeacherTable = () => {
                     ?.label ?? teacher.subject}
                 </TableCell>
                 <TableCell>{teacher.email}</TableCell>
-                <TableCell>{teacher.number}</TableCell>
+                <TableCell>{teacher.contactNumber}</TableCell>
               </TableRow>
             ))
           )}

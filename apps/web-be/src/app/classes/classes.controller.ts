@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiConflictResponse,
@@ -38,11 +38,11 @@ export class ClassesController {
     return this.classesService.create(dto);
   }
 
-  @Delete(':id')
+  @Delete(':name')
   @ApiOperation({ summary: 'Delete a class' })
   @ApiOkResponse({ description: 'Class deleted successfully' })
   @ApiNotFoundResponse({ description: 'Class not found' })
-  remove(@Param('id', ParseIntPipe) id: number) {
-    return this.classesService.remove(id);
+  remove(@Param('name') name: string) {
+    return this.classesService.remove(name);
   }
 }

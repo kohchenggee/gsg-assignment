@@ -6,26 +6,46 @@ import {
 import { PrismaService } from '@org/api-database/prisma-service';
 import { CreateTeacherDto } from './dto/create-teacher.dto';
 
+const subjectLabels: Record<string, string> = {
+  ENG: 'English Language',
+  MTL: 'Mother Tongue Language',
+  MATH: 'Mathematics',
+  SCN: 'Science',
+  ART: 'Art',
+  PSY: 'Physical Education',
+};
+
 @Injectable()
 export class TeachersService {
   constructor(private readonly prisma: PrismaService) {}
 
-  findAll() {
-    return this.prisma.teacher.findMany({
+  async findAll() {
+    const teachers = await this.prisma.teacher.findMany({
       orderBy: {
         id: 'asc',
       },
     });
+
+    return {
+      data: teachers.map(({ name, subject, email, contactNumber }) => ({
+        name,
+        subject: subjectLabels[subject] ?? subject,
+        email,
+        contactNumber,
+      })),
+    };
   }
 
-  create(dto: CreateTeacherDto) {
+  async create(dto: CreateTeacherDto) {
+    const subject = subjectLabels[dto.subject] ?? dto.subject;
+
     return this.prisma.teacher
       .create({
         data: {
           email: dto.email,
           name: dto.name,
-          number: dto.number,
-          subject: dto.subject,
+          contactNumber: dto.contactNumber,
+          subject,
         },
       })
       .catch((error) => {
@@ -39,24 +59,32 @@ export class TeachersService {
         }
 
         throw error;
-      });
+      })
+      .then(({ name, subject: storedSubject, email, contactNumber }) => ({
+        name,
+        subject: subjectLabels[storedSubject] ?? storedSubject,
+        email,
+        contactNumber,
+      }));
   }
 
-  async remove(id: number) {
+  async remove(email: string) {
     try {
-      return await this.prisma.teacher.delete({
-        where: { id },
+      await this.prisma.teacher.delete({
+        where: { email },
       });
+
+      return { email };
     } catch (error) {
       const code = (error as { code?: string }).code;
 
       if (code === 'P2025') {
-        throw new NotFoundException(`Teacher with ID ${id} not found`);
+        throw new NotFoundException(`Teacher with email ${email} not found`);
       }
 
       if (code === 'P2003') {
         throw new ConflictException(
-          `Teacher with ID ${id} is assigned to one or more classes`,
+          `Teacher with email ${email} is assigned to one or more classes`,
         );
       }
 

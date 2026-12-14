@@ -6,6 +6,7 @@ import {
 
 import {
   createClass,
+  deleteClass,
   getClasses,
 } from '../../api/classes.api';
 
@@ -19,6 +20,17 @@ export function useClasses() {
   return useQuery({
     queryKey: classKeys.all,
     queryFn: getClasses,
+  });
+}
+
+export function useDeleteClass() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (name: string) => deleteClass(name),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: classKeys.all });
+    },
   });
 }
 

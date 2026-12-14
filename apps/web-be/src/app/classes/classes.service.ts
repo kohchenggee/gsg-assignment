@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
@@ -10,8 +11,8 @@ import { CreateClassDto } from './dto/create-class.dto';
 export class ClassesService {
   constructor(private readonly prisma: PrismaService) {}
 
-  findAll() {
-    return this.prisma.class.findMany({
+  async findAll() {
+    const classes = await this.prisma.class.findMany({
       include: {
         teacher: true,
       },
@@ -19,17 +20,35 @@ export class ClassesService {
         id: 'asc',
       },
     });
+
+    return {
+      data: classes.map(({ level, name, teacher }) => ({
+        level: `Primary ${level}`,
+        name,
+        formTeacher: {
+          name: teacher.name,
+        },
+      })),
+    };
   }
 
-  create(dto: CreateClassDto) {
-  return this.prisma.class.create({
+  async create(dto: CreateClassDto) {
+  if (!dto.teacherId && !dto.teacherEmail) {
+    throw new BadRequestException('Teacher ID or teacher email is required');
+  }
+
+  const level = typeof dto.level === 'string'
+    ? Number(dto.level.replace('Primary ', ''))
+    : dto.level;
+
+  const created = await this.prisma.class.create({
     data: {
       name: dto.name,
-      level: dto.level,
+      level,
       teacher: {
-        connect: {
-          id: dto.teacherId,
-        },
+        connect: dto.teacherEmail
+          ? { email: dto.teacherEmail }
+          : { id: dto.teacherId as number },
       },
     },
     include: {
@@ -41,7 +60,9 @@ export class ClassesService {
 
     if (code === 'P2025') {
       throw new NotFoundException(
-        `Teacher with ID ${dto.teacherId} not found`,
+        dto.teacherEmail
+          ? `Teacher with email ${dto.teacherEmail} not found`
+          : `Teacher with ID ${dto.teacherId} not found`,
       );
     }
 
@@ -54,18 +75,26 @@ export class ClassesService {
 
     throw error;
   });
+
+  return {
+    level: `Primary ${created.level}`,
+    name: created.name,
+    teacherEmail: dto.teacherEmail ?? created.teacher.email,
+  };
 }
 
-  async remove(id: number) {
+  async remove(name: string) {
     try {
-      return await this.prisma.class.delete({
-        where: { id },
+      await this.prisma.class.delete({
+        where: { name },
       });
+
+      return { name };
     } catch (error) {
       const code = (error as { code?: string }).code;
 
       if (code === 'P2025') {
-        throw new NotFoundException(`Class with ID ${id} not found`);
+        throw new NotFoundException(`Class named "${name}" not found`);
       }
 
       throw error;

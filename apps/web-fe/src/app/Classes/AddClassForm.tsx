@@ -35,7 +35,7 @@ export function AddClassForm({ onCancel }: AddClassProps) {
     teachers.data && teachers.data.length > 0
       ? teachers.data.map((teacher) => ({
           label: teacher.name,
-          value: String(teacher.id),
+          value: teacher.email,
         }))
       : !teachers.isLoading && !teachers.isError
         ? [
@@ -56,9 +56,9 @@ export function AddClassForm({ onCancel }: AddClassProps) {
 
     createClass.mutate(
       {
-        level: Number(values.level),
+        level: `Primary ${values.level}`,
         name: values.name,
-        teacherId: Number(values.teacherId),
+        teacherEmail: values.teacherEmail,
       },
       {
         onSuccess: () => {
@@ -101,10 +101,10 @@ export function AddClassForm({ onCancel }: AddClassProps) {
 
             <SelectField
               label="Form Teacher"
-              value={values.teacherId}
+              value={values.teacherEmail}
               options={teacherOptions}
               placeholder="Select a form teacher"
-              error={errors.teacherId}
+              error={errors.teacherEmail}
               helperText={
                 teachers.isLoading
                   ? 'Loading teachers...'
@@ -118,7 +118,7 @@ export function AddClassForm({ onCancel }: AddClassProps) {
                   return;
                 }
 
-                setField('teacherId', value);
+                setField('teacherEmail', value);
               }}
             />
 

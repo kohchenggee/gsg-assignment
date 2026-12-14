@@ -34,11 +34,11 @@ export default function ClassTable() {
             </TableRow>
           ) : (
             classes.map((classItem, index) => (
-              <TableRow key={classItem.id} hover>
+              <TableRow key={classItem.name} hover>
                 <TableCell>{index + 1}</TableCell>
-                <TableCell>Primary {classItem.level}</TableCell>
+                <TableCell>{classItem.level}</TableCell>
                 <TableCell>{classItem.name}</TableCell>
-                <TableCell>{classItem.teacher.name}</TableCell>
+                <TableCell>{classItem.formTeacher.name}</TableCell>
               </TableRow>
             ))
           )}

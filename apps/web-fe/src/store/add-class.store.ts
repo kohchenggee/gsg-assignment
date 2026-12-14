@@ -3,7 +3,7 @@ import { create } from 'zustand';
 export type AddClassForm = {
   level: string;
   name: string;
-  teacherId: string;
+  teacherEmail: string;
 };
 
 type AddClassState = {
@@ -17,7 +17,7 @@ type AddClassState = {
 const initialValues: AddClassForm = {
   level: '',
   name: '',
-  teacherId: '',
+  teacherEmail: '',
 };
 
 export const useAddClassStore = create<AddClassState>((set, get) => ({
@@ -49,8 +49,8 @@ export const useAddClassStore = create<AddClassState>((set, get) => ({
       errors.name = 'Class name is required';
     }
 
-    if (!values.teacherId) {
-      errors.teacherId = 'Form teacher is required';
+    if (!values.teacherEmail) {
+      errors.teacherEmail = 'Form teacher is required';
     }
 
     set({ errors });

@@ -4,7 +4,7 @@ export type AddTeacherForm = {
   name: string;
   subject: string;
   email: string;
-  number: string;
+  contactNumber: string;
 };
 
 type AddTeacherState = {
@@ -19,7 +19,7 @@ const initialValues: AddTeacherForm = {
   name: '',
   subject: '',
   email: '',
-  number: '',
+  contactNumber: '',
 };
 
 export const useAddTeacherStore = create<AddTeacherState>((set, get) => ({
@@ -58,10 +58,10 @@ export const useAddTeacherStore = create<AddTeacherState>((set, get) => ({
       errors.email = 'Please enter a valid email address';
     }
 
-    if (!values.number.trim()) {
-      errors.number = 'Work contact number is required';
-    } else if (!/^\d{8}$/.test(values.number)) {
-      errors.number = 'Contact number must be exactly 8 digits';
+    if (!values.contactNumber.trim()) {
+      errors.contactNumber = 'Work contact number is required';
+    } else if (!/^\d{8}$/.test(values.contactNumber)) {
+      errors.contactNumber = 'Contact number must be exactly 8 digits';
     }
 
     set({ errors });

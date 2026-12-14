@@ -4,7 +4,6 @@ import {
   Delete,
   Get,
   Param,
-  ParseIntPipe,
   Post,
 } from '@nestjs/common';
 import {
@@ -49,12 +48,12 @@ export class TeachersController {
     return this.teachersService.create(dto);
   }
 
-  @Delete(':id')
+  @Delete(':email')
   @ApiOperation({ summary: 'Delete a teacher' })
   @ApiResponse({ status: 200, description: 'Teacher successfully deleted' })
   @ApiResponse({ status: 404, description: 'Teacher not found' })
   @ApiResponse({ status: 409, description: 'Teacher is assigned to one or more classes' })
-  remove(@Param('id', ParseIntPipe) id: number) {
-    return this.teachersService.remove(id);
+  remove(@Param('email') email: string) {
+    return this.teachersService.remove(email);
   }
 }

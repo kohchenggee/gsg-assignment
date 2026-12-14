@@ -1,19 +1,16 @@
 import { API_BASE_URL } from "./config";
 
 export interface Teacher {
-  id: number;
   email: string;
   name: string;
-  number: number;
+  contactNumber: string;
   subject: string;
-  createdAt: string;
-  updatedAt: string;
 }
 
 export interface CreateTeacherInput {
   email: string;
   name: string;
-  number: string;
+  contactNumber: string;
   subject: string;
 }
 
@@ -26,7 +23,8 @@ export async function getTeachers(): Promise<Teacher[]> {
     throw new Error(error?.message || 'Failed to fetch teachers');
   }
 
-  return response.json();
+  const result = await response.json();
+  return result.data;
 }
 
 export async function createTeacher(
@@ -50,4 +48,20 @@ export async function createTeacher(
   }
 
   return response.json();
+}
+
+export async function deleteTeacher(email: string): Promise<void> {
+  const response = await fetch(
+    `${API_BASE_URL}/teachers/${encodeURIComponent(email)}`,
+    { method: 'DELETE' },
+  );
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+    throw new Error(
+      Array.isArray(error?.message)
+        ? error.message.join(', ')
+        : error?.message || 'Failed to delete teacher',
+    );
+  }
 }

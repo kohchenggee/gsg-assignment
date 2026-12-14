@@ -21,7 +21,7 @@ export class CreateTeacherDto {
   @Matches(/^\d{8}$/, {
     message: 'Contact number must be exactly 8 digits',
   })
-  number!: string;
+  contactNumber!: string;
 
   @ApiProperty({ example: 'Mathematics' })
   @IsString()

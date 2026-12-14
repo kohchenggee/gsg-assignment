@@ -1,23 +1,16 @@
-export type ClassTeacher = {
-  id: number;
+export type PublicClass = {
+  level: string;
   name: string;
-  email: string;
-  number: string;
-  subject: string;
+  formTeacher: {
+    name: string;
+  };
 };
 
-export type Class = {
-  id: number;
-  name: string;
-  level: number;
-  teacherId: number;
-  teacher: ClassTeacher;
-  createdAt: string;
-  updatedAt: string;
-};
+export type Class = PublicClass;
 
 export type CreateClassInput = {
   name: string;
-  level: number;
-  teacherId: number;
+  level: number | string;
+  teacherId?: number;
+  teacherEmail?: string;
 };
