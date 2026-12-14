@@ -11,6 +11,7 @@ import {
   ApiTags,
   ApiOperation,
   ApiResponse,
+  ApiConflictResponse,
 } from '@nestjs/swagger';
 
 import { CreateTeacherDto } from './dto/create-teacher.dto';
@@ -40,6 +41,9 @@ export class TeachersController {
   @ApiResponse({
     status: 400,
     description: 'Invalid input',
+  })
+  @ApiConflictResponse({
+    description: 'A teacher with the email already exists',
   })
   create(@Body() dto: CreateTeacherDto) {
     return this.teachersService.create(dto);

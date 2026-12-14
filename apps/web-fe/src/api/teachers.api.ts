@@ -22,7 +22,8 @@ export async function getTeachers(): Promise<Teacher[]> {
   const response = await fetch(`${API_BASE_URL}/teachers`);
 
   if (!response.ok) {
-    throw new Error('Failed to fetch teachers');
+    const error = await response.json().catch(() => null);
+    throw new Error(error?.message || 'Failed to fetch teachers');
   }
 
   return response.json();
@@ -40,7 +41,12 @@ export async function createTeacher(
   });
 
   if (!response.ok) {
-    throw new Error('Failed to create teacher');
+    const error = await response.json().catch(() => null);
+    throw new Error(
+      Array.isArray(error?.message)
+        ? error.message.join(', ')
+        : error?.message || 'Failed to create teacher',
+    );
   }
 
   return response.json();

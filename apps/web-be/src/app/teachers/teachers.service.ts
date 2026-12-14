@@ -19,14 +19,27 @@ export class TeachersService {
   }
 
   create(dto: CreateTeacherDto) {
-    return this.prisma.teacher.create({
-      data: {
-        email: dto.email,
-        name: dto.name,
-        number: dto.number,
-        subject: dto.subject,
-      },
-    });
+    return this.prisma.teacher
+      .create({
+        data: {
+          email: dto.email,
+          name: dto.name,
+          number: dto.number,
+          subject: dto.subject,
+        },
+      })
+      .catch((error) => {
+        const code = (error as { code?: string }).code;
+        const cause = (error as { cause?: { kind?: string } }).cause;
+
+        if (code === 'P2002' || cause?.kind === 'UniqueConstraintViolation') {
+          throw new ConflictException(
+            `A teacher with email "${dto.email}" already exists`,
+          );
+        }
+
+        throw error;
+      });
   }
 
   async remove(id: number) {

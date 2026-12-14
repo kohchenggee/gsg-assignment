@@ -5,7 +5,8 @@ export async function getClasses(): Promise<Class[]> {
   const response = await fetch(`${API_BASE_URL}/classes`);
 
   if (!response.ok) {
-    throw new Error('Failed to fetch classes');
+    const error = await response.json().catch(() => null);
+    throw new Error(error?.message || 'Failed to fetch classes');
   }
 
   return response.json();

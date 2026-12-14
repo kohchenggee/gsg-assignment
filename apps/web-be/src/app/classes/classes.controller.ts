@@ -1,6 +1,7 @@
 import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
+  ApiConflictResponse,
   ApiCreatedResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
@@ -29,6 +30,9 @@ export class ClassesController {
   @ApiBadRequestResponse({ description: 'Invalid request data' })
   @ApiNotFoundResponse({
     description: 'Teacher with the specified ID does not exist',
+  })
+  @ApiConflictResponse({
+    description: 'A class with the name already exists',
   })
   create(@Body() dto: CreateClassDto) {
     return this.classesService.create(dto);
