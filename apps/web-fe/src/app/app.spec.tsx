@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 
 import App from './app';
 
-function renderApp() {
+function renderApp(initialEntry = '/classes') {
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: { retry: false },
@@ -13,7 +13,7 @@ function renderApp() {
 
   return render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter initialEntries={['/classes']}>
+      <MemoryRouter initialEntries={[initialEntry]}>
         <App />
       </MemoryRouter>
     </QueryClientProvider>,
@@ -24,6 +24,12 @@ describe('App', () => {
   it('should render successfully', () => {
     const { baseElement } = renderApp();
     expect(baseElement).toBeTruthy();
+  });
+
+  it('should redirect from root to classes', () => {
+    renderApp('/');
+
+    expect(screen.getByRole('tab', { name: 'Classes' })).toBeTruthy();
   });
 
   it('should render the header', () => {

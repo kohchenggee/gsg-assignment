@@ -12,12 +12,17 @@ A full-stack school management application built with an Nx monorepo. The applic
 ### Teachers
 
 - View, add, and delete teachers
+- GET and POST responses use public fields: `name`, `subject`, `email`, and `contactNumber`
+- Delete teachers by email rather than an internal database ID
 - Display subject labels from stored subject codes
 - Show loading, empty, and API error states
 
 ### Classes
 
 - View, add, and delete classes
+- GET responses use `level`, `name`, and `formTeacher.name`
+- POST responses use `level`, `name`, and `teacherEmail`
+- Delete classes by class name rather than an internal database ID
 - Select Primary 1 to Primary 6 class levels
 - Select a form teacher from the teachers API
 - Navigate to Add Teacher when no teachers exist
@@ -49,7 +54,7 @@ prisma/
 
 ### Teacher
 
-- `id`, `email`, `name`, `number`, `subject`
+- `id`, `email`, `name`, `contactNumber`, `subject`
 - `createdAt`, `updatedAt`
 
 ### Class
@@ -57,6 +62,33 @@ prisma/
 - `id`, `level`, `name`, `teacherId`
 - `createdAt`, `updatedAt`
 - `teacher` relation
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/teachers` | List public teacher records |
+| `POST` | `/api/teachers` | Create a teacher |
+| `DELETE` | `/api/teachers/:email` | Delete a teacher by email |
+| `GET` | `/api/classes` | List public class records |
+| `POST` | `/api/classes` | Create a class by teacher email |
+| `DELETE` | `/api/classes/:name` | Delete a class by name |
+
+Class and teacher names/emails in DELETE URLs should be URL-encoded.
+
+## Testing
+
+- Frontend: Vitest and Testing Library
+- Backend: Jest and NestJS service unit tests
+- Backend e2e: Jest with PostgreSQL
+
+```sh
+pnpm nx test web-fe
+pnpm nx test web-be
+pnpm nx e2e web-be-e2e
+```
+
+Backend service tests mock Prisma and do not require a local database. E2E tests use the PostgreSQL service configured in CI.
 
 ## Local Development
 
@@ -106,6 +138,15 @@ DATABASE_URL=<PostgreSQL connection string>
 CORS_ORIGINS=https://gsg-assignment-web-fe.vercel.app
 PORT=3000
 ```
+
+## Deployment
+
+- Frontend: Vercel with the Vite framework preset
+- Backend: Render with the whole monorepo repository
+- Database: Neon PostgreSQL
+- Configure Vercel with `VITE_API_URL=https://gsg-assignment-be.onrender.com/api`
+- Configure Render with `DATABASE_URL` and `CORS_ORIGINS=https://gsg-assignment-web-fe.vercel.app`
+
 
 ## Useful Commands
 

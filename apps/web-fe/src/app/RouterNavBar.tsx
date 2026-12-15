@@ -2,7 +2,7 @@ import { AppBar, Toolbar, Typography, Tabs, Tab, Box } from '@mui/material';
 import { Link, useLocation } from 'react-router-dom';
 import SchoolIcon from '@mui/icons-material/School';
 
-const ROUTES = ['/', '/classes', '/teachers'];
+const ROUTES = ['/classes', '/teachers'];
 
 export function RouterNavTabs() {
   const { pathname } = useLocation();
